@@ -1,0 +1,24 @@
+{
+  "name": "remotion-lightning",
+  "private": true,
+  "version": "1.0.0",
+  "description": "梯级先导 → 回击 的雷电科学可视化样片（Remotion 工程 + 独立可视化组件）",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render SteppedLeader out/stepped-leader.mp4 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --concurrency=4",
+    "still": "remotion still SteppedLeader out/still.png --frame=200 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.6.3"
+  }
+}
