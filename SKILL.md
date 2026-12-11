@@ -99,3 +99,10 @@ npx remotion render <CompositionId> out/final.mp4 --concurrency=4
 - `references/remotion-conventions.md` —— Remotion API 细节、渲染参数、性能与调试。
 - `references/timeline-and-visual-method.md` —— 时间轴设计、慢放反算、标度法、揭示动画、竖屏版式。
 - `scripts/render-check.ps1` —— 渲染 + 强制校验成片参数（防止静默出 `yuvj420p`）。
+- `scripts/install.ps1` —— 把本 skill 装进本机各 agent 的 skills 根目录（探测 Claude Code / `.agents` / 豆包等），可选 `-Project <路径>` 顺手生成一个装好依赖、跑通一帧的工程。用户问「怎么在别的 agent 里用上这个」时，直接给这条命令。
+
+## 9. 换 agent 使用
+
+skill 的发现机制就是 `SKILL.md` 的 frontmatter（`name` + `description`），所以移植只有一件事：把整个目录放到对方认的 skills 根目录下，名字保持 `remotion-science-viz`。不认 `SKILL.md` 的客户端（只吃单一规则文件的），在该规则文件里写一行指向本仓库的 `SKILL.md` 路径即可，不必复制内容。
+
+依赖才是真正的门槛：对方机器要有 Node 18+、ffmpeg，且能连通 npm registry 与 `remotion.media`（首次下载 Headless Shell 约 131MB）。离线机器上必须预先放好浏览器并传 `--browser-executable`。
