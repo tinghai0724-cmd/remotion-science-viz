@@ -66,7 +66,7 @@ registerRoot(RemotionRoot);
 
 常用参数：
 
-- `--browser-executable="...chrome.exe"`：复用本机 Chrome，避免首次渲染下载 Headless Shell（内网/离线环境必用）。
+- 浏览器：**默认不传任何 flag**。Remotion 首次渲染会自动下载 `chrome-headless-shell` 到 `node_modules/.remotion/`（本机实测 `158.0.8127.2-remotion-v3`，约 250MB），之后命中缓存。只有离线/内网下载失败时才加 `--browser-executable="...chrome.exe"` 兜底；不要在脚本里写死路径。
 - `--concurrency=4`：并发标签页数。1080×1920 用 4 合适；2160×3840 降到 2，否则爆内存。
 - `--crf=18` / `--pixel-format=yuv420p` / `--codec=h264`：放 `remotion.config.ts` 里，别放命令行。
 - `--frames=0-59`：只渲染一段，调动画时用。
@@ -95,7 +95,7 @@ registerRoot(RemotionRoot);
 ## 7. Windows 特有问题
 
 - `npx` 在 PowerShell 里可能需要写 `npx.cmd`。
-- 带空格的路径（`Program Files`）一定要双引号包住，`--browser-executable=` 后面的值也要包。
+- 带空格的路径（`Program Files`）一定要双引号包住（仅当自己传 `--browser-executable=` 时才需要）。
 - 中文字体直接用系统字体名：`"Microsoft YaHei"`；要更精细的字重可用已安装的 `Noto Sans SC` / `Noto Serif SC`。
 - `ffprobe` 若不在 PATH，用 `winget` 装 `Gyan.FFmpeg` 后通常在 `C:\Program Files\WinGet\Links\`。
 - 中文文件名在 ffmpeg 参数里容易出问题，输出统一用英文名。

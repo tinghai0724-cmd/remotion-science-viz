@@ -16,7 +16,6 @@ param(
   [Parameter(Mandatory = $true)][string]$Composition,
   [string]$Out = "out/final.mp4",
   [int]$Concurrency = 4,
-  [string]$Chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe",
   [int]$ExpectFrames = 0,
   [switch]$Still,
   [int]$Frame = 0
@@ -28,21 +27,19 @@ if (-not (Test-Path (Join-Path $ProjectDir 'package.json'))) {
   throw "找不到 package.json：$ProjectDir"
 }
 
-$chromeArgs = @()
-if (Test-Path $Chrome) { $chromeArgs = @("--browser-executable=$Chrome") }
-else { Write-Warning "未找到 Chrome：$Chrome，将回退到 Remotion 自带的 Headless Shell" }
-
+# 浏览器交给 Remotion 自己管理：首次渲染会自动下载 Chrome Headless Shell，
+# 不指定 --browser-executable，换机器/换平台都不用改脚本。
 Push-Location $ProjectDir
 try {
   if ($Still) {
     $png = Join-Path 'out' ("still-$Frame.png")
-    & npx.cmd remotion still $Composition $png --frame=$Frame --overwrite @chromeArgs
+    & npx.cmd remotion still $Composition $png --frame=$Frame --overwrite
     if ($LASTEXITCODE -ne 0) { throw "静帧渲染失败（exit $LASTEXITCODE）" }
     Write-Host "OK  $png" -ForegroundColor Green
     return
   }
 
-  & npx.cmd remotion render $Composition $Out --concurrency=$Concurrency @chromeArgs
+  & npx.cmd remotion render $Composition $Out --concurrency=$Concurrency
   if ($LASTEXITCODE -ne 0) { throw "渲染失败（exit $LASTEXITCODE）" }
 
   if (-not (Test-Path $Out)) { throw "渲染结束但没有产出文件：$Out" }

@@ -55,12 +55,13 @@ src/
 | 渲染参数只在 `remotion.config.ts` | 编码/画质/并发 | 每次参数不同，成片不可复现 |
 | 中间帧用 PNG | `Config.setVideoImageFormat('png')` | JPEG 管线出 `yuvj420p` full-range，暗部被压掉一档 |
 
-渲染命令（Windows，复用本机 Chrome，不下载 Headless Shell）：
+渲染命令（Windows）：
 
 ```powershell
-npx remotion render <CompositionId> out/final.mp4 `
-  --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe" --concurrency=4
+npx remotion render <CompositionId> out/final.mp4 --concurrency=4
 ```
+
+浏览器不要写死在命令里。不带 `--browser-executable` 时，Remotion 首次渲染会自己下载 **Chrome Headless Shell** 到 `node_modules/.remotion/`（约 250MB，仅首次），之后复用缓存。这样模板换机器、换平台都不用改路径。只有在**内网/离线**下载不通时，才临时加 `--browser-executable=<本机 chrome.exe>` 兜底。
 
 ## 5. 组件契约
 

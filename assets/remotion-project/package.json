@@ -5,8 +5,8 @@
   "description": "梯级先导 → 回击 的雷电科学可视化样片（Remotion 工程 + 独立可视化组件）",
   "scripts": {
     "dev": "remotion studio",
-    "render": "remotion render SteppedLeader out/stepped-leader.mp4 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\" --concurrency=4",
-    "still": "remotion still SteppedLeader out/still.png --frame=200 --browser-executable=\"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe\"",
+    "render": "remotion render SteppedLeader out/stepped-leader.mp4 --concurrency=4",
+    "still": "remotion still SteppedLeader out/still.png --frame=200",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
